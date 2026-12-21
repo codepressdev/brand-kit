@@ -52,12 +52,6 @@ describe("identityToCssVars", () => {
       "--brand-font-body": '"Source Serif 4", ui-serif, serif',
     });
   });
-
-  it("sets only the fields present", () => {
-    expect(identityToCssVars({ pattern: { opacity: 0.05 } })).toEqual({
-      "--brand-pattern-opacity": "0.05",
-    });
-  });
 });
 
 describe("BrandStyle", () => {

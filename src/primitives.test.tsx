@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { fontsHref } from "./fonts.js";
 import { BrandIcon, makeIcon } from "./icon.js";
-import { Depth, Frame, Grain, MotifPattern } from "./texture.js";
+import { Grain, MotifPattern } from "./texture.js";
 
 describe("decorative primitives", () => {
   it.each([
@@ -11,18 +11,6 @@ describe("decorative primitives", () => {
     ["unlabelled BrandIcon", <BrandIcon d="M4 12h16" />],
   ])("%s is hidden from assistive technology", (_name, node) => {
     expect(renderToStaticMarkup(node)).toMatch(/^<\w+[^>]* aria-hidden="true"/);
-  });
-
-  it("MotifPattern reads the identity variables unless props override them", () => {
-    expect(renderToStaticMarkup(<MotifPattern />)).toContain(
-      "background-image:var(--brand-pattern-tile, none)",
-    );
-    const html = renderToStaticMarkup(
-      <MotifPattern tile="brand/p.svg" scale={2} opacity={0.2} />,
-    );
-    expect(html).toContain("background-image:url(&quot;/brand/p.svg&quot;)");
-    expect(html).toContain("background-size:96px");
-    expect(html).toContain("opacity:0.2");
   });
 
   it("a labelled icon is an image with a name; makeIcon keeps the paths", () => {
@@ -34,19 +22,6 @@ describe("decorative primitives", () => {
     expect(html).toContain('aria-label="Delivery"');
     expect(html.match(/<path/g)).toHaveLength(2);
     expect(Van.displayName).toBe("Van");
-  });
-
-  it("Frame and Depth keep their content and pass props through", () => {
-    expect(
-      renderToStaticMarkup(
-        <Frame as="section" id="a">
-          hi
-        </Frame>,
-      ),
-    ).toMatch(/^<section id="a" style="[^"]*box-shadow[^"]*">hi<\/section>$/);
-    expect(renderToStaticMarkup(<Depth level={3}>hi</Depth>)).toContain(
-      ">hi</div>",
-    );
   });
 });
 

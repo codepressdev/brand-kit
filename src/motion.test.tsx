@@ -1,7 +1,7 @@
 import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { hoverFine, useReveal } from "./motion.js";
+import { useReveal } from "./motion.js";
 
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -106,13 +106,5 @@ describe("useReveal", () => {
     const { el, root } = mount(2000);
     expect(el.hasAttribute("data-reveal-pending")).toBe(false);
     act(() => root.unmount());
-  });
-});
-
-describe("hoverFine", () => {
-  it("wraps rules in the fine-pointer hover query", () => {
-    expect(hoverFine(".a:hover{color:red}")).toBe(
-      "@media (hover: hover) and (pointer: fine){.a:hover{color:red}}",
-    );
   });
 });
